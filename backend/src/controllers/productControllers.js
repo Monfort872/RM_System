@@ -11,11 +11,13 @@ export const addProduct = async (req, res) => {
 
     try {
 
+        let picture = null;
+
         if (image) {
             const uploadPic = await clouinary.uploader.upload(image);
             const picture = uploadPic.secure_url;
-            return picture;
         }
+
         const newProduct = new Product({
             name,
             image: picture,
@@ -23,7 +25,7 @@ export const addProduct = async (req, res) => {
             status
         })
 
-        const savedProduct = newProduct.save();
+        const savedProduct = await newProduct.save();
 
         res.status(201).json({
             message: "Product sucessfully added",
@@ -70,9 +72,9 @@ export const removeProduct = async (req, res) => {
 //    }
 //}
 
-export const getAllProduct = async (req, res) => {
+export const getAllProduct = async (_, res) => {
     try {
-        const products = Product.find({});
+        const products = await Product.find({});
         res.status(200).json({
             message: "All products",
             products
@@ -92,7 +94,7 @@ export const getProduct = async (req, res) => {
             return res.status(400).json({ message: "Product Id required" });
         }
 
-        const product = Product.findById({ product });
+        const product = await Product.findById({ productId });
         if (!product) {
             return res.status(404).json({ message: "Product not found" });
         }

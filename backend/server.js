@@ -3,6 +3,7 @@ import cors from "cors";
 import { ENV } from "./src/lib/env.js";
 import connectDB from "./src/lib/db.js";
 import Routes from "./src/routes/indexRoutes.js";
+import cookieParser from "cookie-parser";
 
 // setting up 
 const app = express();
@@ -14,6 +15,7 @@ app.use(cors({
     origin: ENV.CLIENT_URL,
     credentials: true,
 }));
+app.use(cookieParser());
 
 //setting up routes
 app.use("/api/app", Routes);

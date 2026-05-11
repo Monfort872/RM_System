@@ -1,16 +1,16 @@
 import jwt from "jsonwebtoken";
 import { ENV } from "../src/lib/env.js"
 
-const { JWT_SECRET, JWT_EXPIRES, NODE_ENV } = ENV;
+const { JWT_SECRET, NODE_ENV } = ENV;
 
 export const generateToken = (res, userId) => {
 
-    if (!JWT_EXPIRES || !JWT_SECRET) {
-        throw new Error("JWT _SECRET or _EXPIRES is not set in backend");
+    if (!JWT_SECRET) {
+        throw new Error("JWT_SECRET is not set in backend");
     }
 
     const token = jwt.sign({ userId }, JWT_SECRET, {
-        expiresIn: JWT_EXPIRES,
+        expiresIn: "7d",
     });
 
     res.cookie("JWT_TOKEN", token, {
